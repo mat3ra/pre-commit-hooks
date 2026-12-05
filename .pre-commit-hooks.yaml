@@ -25,7 +25,7 @@
   name: ruff
   description: Ruff linter
   entry: ruff check
-  args: [--target-version=py310, --line-length=120]
+  args: [--target-version=py310, --line-length=120, "--select=E,F"]
   language: python
   minimum_pre_commit_version: 3.2.0
   require_serial: true
