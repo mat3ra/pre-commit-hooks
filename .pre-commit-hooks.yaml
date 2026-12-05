@@ -19,13 +19,14 @@
   language: python
   require_serial: true
   types_or: [python, pyi, jupyter]
-  additional_dependencies: ["black[jupyter]==25.12.0"]
+  additional_dependencies: ['black[jupyter]==25.12.0']
 
 - id: ruff
   name: ruff
   description: Ruff linter
   entry: ruff check
-  args: [--target-version=py310, --line-length=120, "--select=E,F"]
+  # Quoted: in a flow list, a bare comma would split the value into two arguments.
+  args: [--target-version=py310, --line-length=120, '--select=E,F']
   language: python
   minimum_pre_commit_version: 3.2.0
   require_serial: true
@@ -36,7 +37,7 @@
   name: pydocstyle
   description: Docstring checker
   entry: pydocstyle
-  args: [--convention=google, --add-ignore=D401,D104]
+  args: [--convention=google, '--add-ignore=D401,D104']
   language: python
   minimum_pre_commit_version: 3.2.0
   require_serial: true
@@ -50,7 +51,13 @@
   language: python
   minimum_pre_commit_version: 3.2.0
   types_or: [cython, pyi, python]
-  args: [--filter-files, --profile=black, --line-length=120, --trailing-comma, --multi-line=3, --python-version=310]
+  args:
+    - --filter-files
+    - --profile=black
+    - --line-length=120
+    - --trailing-comma
+    - --multi-line=3
+    - --python-version=310
   additional_dependencies: [isort==9.0.2]
 
 - id: mypy
@@ -61,7 +68,11 @@
   types_or: [python, pyi]
   args: [--ignore-missing-imports, --scripts-are-modules, --python-version=3.10]
   require_serial: true
-  additional_dependencies: [mypy==2.4.1, types-requests, types-tabulate, types-pyyaml]
+  additional_dependencies:
+    - mypy==2.4.1
+    - types-requests
+    - types-tabulate
+    - types-pyyaml
 
 - id: yamllint
   name: yamllint
