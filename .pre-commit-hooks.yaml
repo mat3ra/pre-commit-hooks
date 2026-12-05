@@ -5,32 +5,32 @@
   name: black
   description: Black formatter
   entry: black
-  args: [--target-version=py38, --line-length=120]
+  args: [--target-version=py310, --line-length=120]
   language: python
   require_serial: true
   types_or: [python, pyi]
-  additional_dependencies: [black==23.3.0]
+  additional_dependencies: [black==25.12.0]
 
 - id: black-jupyter
   name: black-jupyter
   description: Black formatter with Jupyter Notebook support
   entry: black
-  args: [--target-version=py38, --line-length=120]
+  args: [--target-version=py310, --line-length=120]
   language: python
   require_serial: true
   types_or: [python, pyi, jupyter]
-  additional_dependencies: ["black[jupyter]==23.3.0"]
+  additional_dependencies: ["black[jupyter]==25.12.0"]
 
 - id: ruff
   name: ruff
   description: Ruff linter
-  entry: ruff
-  args: [--target-version=py38, --line-length=120]
+  entry: ruff check
+  args: [--target-version=py310, --line-length=120]
   language: python
-  minimum_pre_commit_version: 2.9.2
+  minimum_pre_commit_version: 3.2.0
   require_serial: true
   types: [python]
-  additional_dependencies: [ruff==v0.0.272]
+  additional_dependencies: [ruff==0.17.6]
 
 - id: pydocstyle
   name: pydocstyle
@@ -38,7 +38,7 @@
   entry: pydocstyle
   args: [--convention=google, --add-ignore=D401,D104]
   language: python
-  minimum_pre_commit_version: 2.9.2
+  minimum_pre_commit_version: 3.2.0
   require_serial: true
   types: [python]
   additional_dependencies: [pydocstyle==6.3.0]
@@ -48,20 +48,20 @@
   entry: isort
   require_serial: true
   language: python
-  minimum_pre_commit_version: 2.9.2
+  minimum_pre_commit_version: 3.2.0
   types_or: [cython, pyi, python]
-  args: [--filter-files, --profile=black, --line-length=120, --trailing-comma, --multi-line=3, --python-version=38]
-  additional_dependencies: [isort==5.8.0]
+  args: [--filter-files, --profile=black, --line-length=120, --trailing-comma, --multi-line=3, --python-version=310]
+  additional_dependencies: [isort==9.0.2]
 
 - id: mypy
   name: mypy
   entry: mypy
   language: python
-  minimum_pre_commit_version: 2.9.2
+  minimum_pre_commit_version: 3.2.0
   types_or: [python, pyi]
-  args: [--ignore-missing-imports, --scripts-are-modules, --python-version=3.8]
+  args: [--ignore-missing-imports, --scripts-are-modules, --python-version=3.10]
   require_serial: true
-  additional_dependencies: [mypy==1.4.1, types-requests, types-tabulate, types-pyyaml]
+  additional_dependencies: [mypy==2.4.1, types-requests, types-tabulate, types-pyyaml]
 
 - id: yamllint
   name: yamllint
@@ -70,7 +70,7 @@
   entry: yamllint
   language: python
   require_serial: true
-  additional_dependencies: [yamllint==1.32.0]
+  additional_dependencies: [yamllint==1.38.0]
 
 - id: check-yaml
   name: check yaml
@@ -78,7 +78,7 @@
   entry: check-yaml
   language: python
   types: [yaml]
-  additional_dependencies: [pre-commit-hooks==4.4.0]
+  additional_dependencies: [pre-commit-hooks==5.0.0]
 
 - id: end-of-file-fixer
   name: fix end of files
@@ -86,8 +86,9 @@
   entry: end-of-file-fixer
   language: python
   types: [text]
-  stages: [commit, push, manual]
-  additional_dependencies: [pre-commit-hooks==4.4.0]
+  minimum_pre_commit_version: 3.2.0
+  stages: [pre-commit, pre-push, manual]
+  additional_dependencies: [pre-commit-hooks==5.0.0]
 
 - id: trailing-whitespace
   name: trim trailing whitespace
@@ -95,5 +96,6 @@
   entry: trailing-whitespace-fixer
   language: python
   types: [text]
-  stages: [commit, push, manual]
-  additional_dependencies: [pre-commit-hooks==4.4.0]
+  minimum_pre_commit_version: 3.2.0
+  stages: [pre-commit, pre-push, manual]
+  additional_dependencies: [pre-commit-hooks==5.0.0]
