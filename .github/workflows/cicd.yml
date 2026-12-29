@@ -1,0 +1,50 @@
+name: Continuous Testing and Release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-hooks:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.10'
+
+      - name: Install pre-commit
+        run: python -m pip install 'pre-commit>=3.2.0'
+
+      - name: Validate hook manifest
+        run: pre-commit validate-manifest .pre-commit-hooks.yaml
+
+      # Installs every hook from this commit and runs it on this repository's own files, so a
+      # dependency pin that cannot be installed or a malformed argument fails here, not downstream.
+      - name: Run every hook from this commit
+        run: pre-commit try-repo . --all-files --show-diff-on-failure
+
+  # Downstream repositories pin a release tag as `rev:` in their .pre-commit-config.yaml.
+  publish-release:
+    needs: test-hooks
+    runs-on: ubuntu-24.04
+    if: github.ref_name == 'main'
+
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Create git tag and GitHub release
+        uses: mat3ra/actions/py/publish@main
+        with:
+          python-version: '3.10'
+          github-token: ${{ secrets.BOT_GITHUB_TOKEN }}
+          publish-to-pypi: 'false'
