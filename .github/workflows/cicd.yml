@@ -34,6 +34,8 @@ jobs:
 
   # Downstream repositories pin a release tag as `rev:` in their .pre-commit-config.yaml.
   publish-release:
+    permissions:
+      contents: write
     needs: test-hooks
     runs-on: ubuntu-24.04
     if: github.ref_name == 'main'
@@ -46,5 +48,5 @@ jobs:
         uses: mat3ra/actions/py/publish@main
         with:
           python-version: '3.10'
-          github-token: ${{ secrets.BOT_GITHUB_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           publish-to-pypi: 'false'
